@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claw Knowledge Hub — Grupo de Estudos Universal</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <h1>🧠 Claw Hub</h1>
+        <span class="subtitle">Grupo de Estudos Universal</span>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#dashboard" class="nav-item active" data-section="dashboard">
+          <span class="icon">📊</span> Dashboard
+        </a>
+        <a href="#categories" class="nav-item" data-section="categories">
+          <span class="icon">📚</span> Categorias
+        </a>
+        <a href="#resources" class="nav-item" data-section="resources">
+          <span class="icon">📖</span> Recursos
+        </a>
+        <a href="#calendar" class="nav-item" data-section="calendar">
+          <span class="icon">📅</span> Calendário
+        </a>
+        <a href="#forum" class="nav-item" data-section="forum">
+          <span class="icon">💬</span> Fórum
+        </a>
+        <a href="#badges" class="nav-item" data-section="badges">
+          <span class="icon">🏆</span> Badges
+        </a>
+        <a href="#search" class="nav-item" data-section="search">
+          <span class="icon">🔍</span> Buscar
+        </a>
+      </nav>
+
+      <div class="user-stats">
+        <div class="level">Nível <span id="userLevel">1</span></div>
+        <div class="xp-bar">
+          <div class="xp-fill" id="xpFill" style="width: 10%"></div>
+        </div>
+        <div class="xp-text"><span id="userXP">0</span> / 100 XP</div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="top-bar">
+        <h2 id="pageTitle">Dashboard</h2>
+        <div class="search-box">
+          <input type="text" id="globalSearch" placeholder="Buscar recursos, discussões...">
+          <button onclick="performSearch()">🔍</button>
+        </div>
+      </header>
+
+      <!-- Dynamic Content Sections -->
+      <section id="dashboard" class="content-section active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📚</div>
+            <div class="stat-info">
+              <span class="stat-value" id="totalResources">0</span>
+              <span class="stat-label">Recursos</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🏫</div>
+            <div class="stat-info">
+              <span class="stat-value" id="totalCategories">20</span>
+              <span class="stat-label">Categorias</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+              <span class="stat-value" id="completedCount">0</span>
+              <span class="stat-label">Completados</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-info">
+              <span class="stat-value" id="currentStreak">0</span>
+              <span class="stat-label">Streak (dias)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Progress Chart -->
+          <div class="card chart-card">
+            <h3>Progresso por Categoria</h3>
+            <canvas id="categoryChart"></canvas>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="card">
+            <h3>Atividade Recente</h3>
+            <div id="recentActivity" class="activity-list">
+              <!-- Dynamically filled -->
+            </div>
+          </div>
+
+          <!-- Next Badge -->
+          <div class="card badge-card">
+            <h3>Próxima Badge</h3>
+            <div id="nextBadge" class="next-badge">
+              <div class="badge-icon">🏅</div>
+              <div class="badge-info">
+                <span class="badge-name">Complete 5 recursos</span>
+                <span class="badge-progress">2/5 completados</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="categories" class="content-section">
+        <div class="section-header">
+          <h3>Categorias de Estudo</h3>
+          <button class="btn-primary" onclick="showCreateCategory()">+ Nova Categoria</button>
+        </div>
+        <div id="categoriesGrid" class="categories-grid">
+          <!-- Dynamically filled -->
+        </div>
+      </section>
+
+      <section id="resources" class="content-section">
+        <div class="section-header">
+          <h3>Recursos de Estudo</h3>
+          <select id="resourceFilters" onchange="loadResources()">
+            <option value="all">Todas as categorias</option>
+          </select>
+        </div>
+        <div id="resourcesList" class="resources-list">
+          <!-- Dynamically filled -->
+        </div>
+      </section>
+
+      <section id="resourceDetail" class="content-section" style="display: none;">
+        <button class="btn-back" onclick="hideResourceDetail()">← Voltar</button>
+        <div id="resourceDetailContent" class="resource-detail">
+          <!-- Filled dynamically -->
+        </div>
+      </section>
+
+      <section id="calendar" class="content-section">
+        <div class="section-header">
+          <h3>Calendário de Estudos</h3>
+          <button class="btn-primary" onclick="showCreateEvent()">+ Novo Evento</button>
+        </div>
+        <div id="calendarView" class="calendar-view">
+          <!-- Simple calendar implementation -->
+          <p>Calendar view coming soon. Use API to list events.</p>
+        </div>
+      </section>
+
+      <section id="forum" class="content-section">
+        <div class="section-header">
+          <h3>Fórum de Discussões</h3>
+          <button class="btn-primary" onclick="showCreateDiscussion()">+ Nova Discussão</button>
+        </div>
+        <div id="discussionsList" class="discussions-list">
+          <!-- Dynamically filled -->
+        </div>
+      </section>
+
+      <section id="badges" class="content-section">
+        <h3>Badges e Conquistas</h3>
+        <div id="badgesGrid" class="badges-grid">
+          <!-- Dynamically filled -->
+        </div>
+      </section>
+
+      <section id="search" class="content-section">
+        <h3>Busca Global</h3>
+        <div class="search-results">
+          <div id="searchResultsResources" class="search-section">
+            <h4>Recursos</h4>
+            <div id="searchResourcesList"></div>
+          </div>
+          <div id="searchResultsDiscussions" class="search-section">
+            <h4>Discussões</h4>
+            <div id="searchDiscussionsList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <div id="modalContainer" class="modal-overlay" style="display: none;">
+    <!-- Dynamic modals -->
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

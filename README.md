@@ -1,37 +1,97 @@
-# Claw Knowledge Hub — Grupo de Estudos Universal
+# 🧠 Claw Knowledge Nexus
 
-**Data:** 20/03/2026 20:37  
-**Objetivo:** Aprender TUDO — programação, marketing, vendas, técnicas neurais, IA, geopolítica, tecnologias, segurança, invasão e muito mais.
+**Grupo de Estudos Universal** — Aprenda tudo, de programação a geopolítica, de vendas a hacking ético.
 
----
-
-## 🧠 **Missão**
-
-Criar uma **máquina de aprendizado coletivo** que estuda todas as áreas do conhecimento humano de forma estruturada, gamificada e colaborativa. A equipe de agentes será treinada em múltiplas disciplinas para se tornar a mais versátil e inteligente do mundo.
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Node](https://img.shields.io/badge/node-18+-green)
 
 ---
 
-## 📦 **Estrutura do Projeto**
+## 📋 Visão Geral
+
+O **Claw Knowledge Nexus** é uma plataforma completa de estudo colaborativo, projetada para explorar **qualquer área do conhecimento**. Desde fundamentos de programação até geopolítica contemporânea, técnicas de vendas, redes neurais, segurança cibernética, hacking ético, filosofia e muito mais.
+
+### Características
+
+- ✅ **20 categorias de estudo** pré-configuradas
+- ✅ **Sistema de progresso** por recurso
+- ✅ **Badges e gamificação** (XP, níveis, conquistas)
+- ✅ **Fórum integrado** para discussões
+- ✅ **Calendário de estudos** com agendamento
+- ✅ **Dashboard** de métricas pessoais e do grupo
+- ✅ **Busca global** unificada
+- ✅ **Backend Node.js + Express** + PostgreSQL (NeonDB)
+- ✅ **Frontend responsivo** (dark mode)
+- ✅ **Docker & docker-compose** para deploy instantâneo
+- ✅ **Offline-first** (cache localStorage)
+
+---
+
+## 🚀 Quick Start
+
+### Opção 1 — Docker (Recomendado)
+
+```bash
+# 1. Clone o repositório
+cd claw-knowledge-hub
+
+# 2. Configure variáveis
+cp .env.example .env.local
+# Editar .env.local se necessário (NEONDB_URL)
+
+# 3.Suba com docker-compose
+docker-compose up --build
+
+# 4. Acesse
+http://localhost:3002
+```
+
+### Opção 2 — Manual (Node.js + NeonDB)
+
+```bash
+# 1. Instalar dependências
+npm install
+
+# 2. Configurar .env
+cp .env.example .env
+# Editar NEONDB_URL com sua string de conexão NeonDB
+
+# 3. Executar migrações
+npm run migrate
+
+# 4. Importar knowledge-base (opcional, popula a tabela resources)
+npm run import:kb
+
+# 5. Iniciar servidor
+npm start
+# Ou em desenvolvimento:
+npm run dev
+```
+
+Acesse: `http://localhost:3002`
+
+---
+
+## 🗄️ Estrutura do Projeto
 
 ```
 claw-knowledge-hub/
-├── backend/              # API Node.js + Express
+├── backend/
 │   ├── src/
-│   │   └── server.js    # Servidor completo (500+ linhas)
+│   │   └── server.js         # API Express
 │   ├── migrations/
-│   │   ├── create-schema.sql   # Schema completo do banco
-│   │   └── run.js              # Runner de migrações
+│   │   └── create-schema.sql # Schema completo do banco
+│   ├── tools/
+│   │   ├── import-knowledge.js  # Importa arquivos da knowledge-base
+│   │   └── seed.js              # Dados iniciais
 │   ├── package.json
 │   └── Dockerfile
-├── frontend/             # Interface web
-│   ├── index.html       # Dashboard + interface de estudo
-│   ├── css/
-│   │   └── style.css    # Estilos dark mode, responsivo
-│   └── js/
-│       ├── app.js       # Lógica principal
-│       ├── dashboard.js # Gráficos e métricas
-│       └── study.js     # Sistema de estudo
-├── knowledge-base/       # Conteúdo inicial (embutido)
+├── frontend/
+│   ├── index.html
+│   ├── css/style.css
+│   └── js/app.js
+├── knowledge-base/              # Conteúdos Markdown/HTML
 │   ├── programming/
 │   ├── marketing/
 │   ├── sales/
@@ -41,452 +101,292 @@ claw-knowledge-hub/
 │   ├── security/
 │   ├── hacking/
 │   ├── future-tech/
-│   └── philosophy/
+│   ├── philosophy/
+│   └── ... (outras categorias)
 ├── docker-compose.yml
 ├── .env.example
-├── vercel.json          # Deploy Vercel
-├── README.md            # Documentação completa
-└── SETUP.md             # Guia de instalação rápida
-
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-## 🎯 **Categorias de Estudo (20 áreas)**
+## 📚 Categorias de Estudo
 
-| Ordem | Categoria | Ícone | Cor | Descrição |
-|-------|-----------|-------|-----|-----------|
-| 1 | Programação | 💻 | #3B82F6 | Linguagens, frameworks, arquitetura, algoritmos |
-| 2 | Marketing | 📈 | #10B981 | Estratégias, branding, growth hacking, SEO |
-| 3 | Vendas | 💰 | #F59E0B | Técnicas de vendas, funil, closing, persuasão |
-| 4 | Técnicas Neurais | 🔮 | #8B5CF6 | Redes neurais, deep learning, arquiteturas |
-| 5 | Inteligência Artificial | 🤖 | #EF4444 | IA generativa, prompt engineering, agentes |
-| 6 | Geopolítica | 🌍 | #06B6D4 | Relações internacionais, conflitos, poder |
-| 7 | Tecnologias | ⚡ | #6366F1 | Hardware, inovações, trend analysis |
-| 8 | Segurança | 🔒 | #DC2626 | Cybersecurity, threat intelligence |
-| 9 | Invasão & Pentest | ⚔️ | #991B1B | Penetration testing, exploits, reverse |
-| 10 | Filosofia | 🧠 | #4B5563 | Pensamento crítico, ética, lógica |
-| 11 | Ciência | 🔬 | #0891B2 | Física, matemática, biologia, pesquisa |
-| 12 | Economia | 📊 | #059669 | Macro/microeconomia, mercados, finanças |
-| 13 | História | 📚 | #7C3AED | Eventos históricos, civilizações, evolução |
-| 14 | Psicologia | 🧩 | #9D174D | Comportamento humano, cognição, neuromarketing |
-| 15 | Direito | ⚖️ | #1D4ED8 | Legislação, jurisprudência, direitos digitais |
-| 16 | Linguagens | 🗣️ | #EA580C | Aprendizado de idiomas, comunicação |
-| 17 | Arte & Design | 🎨 | #BE185D | Criatividade, UI/UX, branding, estética |
-| 18 | Música | 🎵 | #A855F7 | Teoria musical, produção audio, sound design |
-| 19 | Saúde | ❤️ | #E11D48 | Medicina, nutrição, fitness, bem-estar |
-| 20 | Culinária | 🍳 | #D97706 | Gastronomia, técnicas, food science |
-
----
-
-## 🏗️ **Banco de Dados — Schema Completo**
-
-### Tabelas Principais:
-1. **users** — Membros do grupo (com XP, nível, role)
-2. **categories** — 20 categorias de estudo
-3. **resources** — Recursos (artigos, vídeos, cursos, livros, ferramentas)
-4. **user_progress** — Progresso de cada membro
-5. **badges** — Sistema de conquistas (15 badges padrão)
-6. **user_badges** — Badges conquistadas
-7. **discussions** — Fórum de discussões
-8. **comments** — Comentários em discussões
-9. **calendar_events** — Eventos agendados
-10. **study_sessions** — Sessões de estudo ativas
-11. **quiz_results** — Resultados de testes
+| Categoria | Descrição | Exemplo |
+|-----------|-----------|---------|
+| **Programação** | Linguagens, frameworks, algoritmos, arquitetura | Python, JavaScript, Sistemas Distribuídos |
+| **Marketing** | Estratégias de mercado, branding, growth hacking | SEO, Growth, Copywriting |
+| **Vendas** | Técnicas de vendas, funil, persuasão, closing | SPIN Selling, Challenger Sale |
+| **Técnicas Neurais** | Redes neurais, deep learning, arquiteturas | CNN, RNN, Transformers |
+| **IA** | Generative AI, prompt engineering, agentes | GPT, Claude, RAG, LangChain |
+| **Geopolítica** | Relações internacionais, conflitos, poder global | Indo-Pacífico, EUA-China |
+| **Tecnologias** | Hardware, inovações, trend analysis | Quantum computing, Biotech |
+| **Segurança** | Cibersecurity, ethical hacking, threat intel | Pentest, Malware analysis |
+| **Hacking** | Penetration testing, exploit development | Active Directory attacks |
+| **Filosofia** | Pensamento crítico, ética, lógica | Estoicismo, Epistemologia |
+| **Ciência** | Física, matemática, biologia, pesquisa | Cosmologia, Genética |
+| **Economia** | Macro/microeconomia, mercados, finanças | Crypto, Monetary policy |
+| **História** | Eventos históricos, civilizações, evolução | Guerra Fria, Revoluções |
+| **Psicologia** | Comportamento humano, cognição, neuromarketing | Viéses cognitivos |
+| **Direito** | Legislação, jurisprudência, direitos digitais | LGPD, Creative Commons |
+| **Linguagens** | Aprendizado de idiomas, comunicação | Inglês técnico, Chinês |
+| **Arte & Design** | Criatividade, UI/UX, branding, estética | Design Thinking |
+| **Música** | Teoria musical, produção audio, sound design | Mixagem masterização |
+| **Saúde** | Medicina, nutrição, fitness, bem-estar mental | Nutrição esportiva |
+| **Culinária** | Gastronomia, técnicas culinárias, food science | Sushi, Fermentação |
 
 ---
 
-## 🎮 **Sistema de Gamificação**
+## 🎯 Como Usar
 
-### Níveis (baseado em XP):
-- Nível 1: 0-99 XP
-- Nível 2: 100-499 XP
-- Nível 3: 500-1999 XP
-- Nível 4: 2000-4999 XP
-- Nível 5: 5000-9999 XP
-- Nível 6: 10000-19999 XP
-- Nível 7: 20000-49999 XP
-- Nível 8: 50000-99999 XP
-- Nível 9: 100000-249999 XP
-- Nível 10: 250000+ XP
-
-### Badges (exemplos):
-- 👣 Primeiro Passo — primeiro recurso completado
-- 🏃 Maratonista — 10 horas de estudo
-- 🧭 Explorador — 5 categorias exploradas
-- ⚡ Aprendiz Rápido — 20 recursos em <7 dias
-- 🔥 Mestre da Persistência — streak de 30 dias
-- 🎭 Polímata — progresso em 10+ categorias
-- 🏆 Colecionador — 20 badges diferentes
-- 🤖 Especialista em IA — completa categoria IA
-- 🔓 Hacker Ético — completa segurança/hacking
-- 📊 Estrategista — completa marketing+vendas
+1. **Naveguem pelo Dashboard** — Veja estatísticas do grupo
+2. **Explore Categorias** — Clique em uma área de interesse
+3. **Escolha um Recurso** — Artigos, vídeos, cursos, livros
+4. **Atualize seu Progresso** — Marque como concluído, em andamento
+5. **Ganhe XP & Badges** — Sistema gamificado
+6. **Participe de Discussões** — Fórum por categoria
+7. **Agende Estudos** — Use o calendário para sessões
+8. **Busque Conteúdo** — Busca global em tudo
 
 ---
 
-## 📊 **Dashboard de Métricas**
+## 🔧 API Endpoints
 
-```
-┌─────────────────────────────────────────────────────┐
-│  Claw Knowledge Hub — Dashboard                     │
-├─────────────┬─────────────┬─────────────┬─────────┤
-│ Total       │ Categorias  │ Recursos    │ Membros │
-│ 15.2k XP    │ 20          │ 500+        │ 1       │
-├─────────────┴─────────────┴─────────────┴─────────┤
-│  Progresso Semanal: ████████░░ 80%                │
-│  Streak atual: 15 dias 🔥                         │
-│  Próxima badge: Maratonista (faltam 2h)          │
-├─────────────────────────────────────────────────────┤
-│  Categorias mais estudadas:                       │
-│  1. Programação (35%)                             │
-│  2. IA (25%)                                      │
-│  3. Marketing (15%)                               │
-└─────────────────────────────────────────────────────┘
-```
-
----
-
-## 🚀 **Funcionalidades**
-
-### ✅ CRUD Completo
-- Criar/editar/remover recursos de estudo
-- Gerenciar categorias
-- Adicionar discussões e comentários
-- Agendar eventos no calendário
-
-### ✅ Sistema de Estudo
-- Marcar recurso como "in progress", "completed"
-- Registrar tempo gasto
-- Adicionar notas pessoais
-- Avaliar dificuldade
-- Testes/quizzes (opcional)
-
-### ✅ Gamificação
-- Auto-aplicação de XP ao completar recursos
-- Badges automáticas (baseadas em critérios)
-- Leaderboard da equipe
-- Níveis visuais
-
-### ✅ Social
-- Fórum de discussões por categoria
-- Comentários (threaded)
-- Upvotes/downvotes
-- Tags e busca
-
-### ✅ Calendário Integrado
-- Eventos de estudo agendados
-- Reuniões da equipe
-- Deadlines de cursos
-- Sincronização externa (ics)
-
-### ✅ Dashboard em Tempo Real
-- Progresso geral
-- Métricas por categoria
-- Gráficos (charts.js ou recharts)
-- Tendências e streaks
-
-### ✅ Knowledge Base Integrada
-- 200+ recursos iniciais pré-carregados
-- Organizados por categoria
-- Tags e dificuldade
-- Duração estimada
+| Método | Endpoint | Descrição |
+|--------|----------|-----------|
+| GET | `/api/health` | Saúde do serviço |
+| GET | `/api/categories` | Listar categorias |
+| GET | `/api/resources` | Listar recursos (filtros: category_id, tags, search) |
+| POST | `/api/progress` | Registrar progresso (resource_id, user_id, status) |
+| GET | `/api/progress/:userId` | Progresso do usuário |
+| GET | `/api/badges` | Listar badges disponíveis |
+| GET | `/api/badges/:userId` | Badges do usuário |
+| GET | `/api/discussions` | Discussões ativas |
+| POST | `/api/discussions` | Criar discussão |
+| GET | `/api/comments/:discussionId` | Comentários |
+| POST | `/api/comments` | Adicionar comentário |
+| GET | `/api/calendar` | Eventos agendados |
+| POST | `/api/calendar` | Criar evento de estudo |
+| GET | `/api/dashboard/stats` | Estatísticas gerais do grupo |
+| GET | `/api/search?q=...` | Busca global (recursos + discussões) |
 
 ---
 
-## 🔧 **Stack Técnica**
+## 🧩 Gamificação
 
-### Backend
-- Node.js 20+
-- Express 4
-- PostgreSQL (NeonDB)
-- JWT (autenticação futura)
-- bcrypt (senhas)
-- markdown parser (marked)
+### Sistema de XP
 
-### Frontend
-- HTML5 + CSS3 (dark mode)
-- Vanilla JavaScript (sem framework pesado)
-- Chart.js (gráficos)
-- Socket.io opcional (real-time)
+| Ação | XP Ganho |
+|------|----------|
+| Completar recurso | +10 |
+| Recurso difícil (nível 4+) | +30 |
+| Helpful comment (upvotes) | +15 por upvote |
+| Criar discussão popular | +50 |
+| Streak de 7 dias | +100 |
+| Badge desbloqueada | +50~1000 (variável) |
+| Mentorar outro usuário | +100 |
 
-### Deploy
-- Vercel (serverless functions)
-- Railway (app + DB)
-- Docker (local)
-- Variáveis de ambiente seguras
+### Níveis
 
----
+| Nível | XP Necessário | Cor |
+|-------|---------------|-----|
+| 1 — Iniciante | 0 | Cinza |
+| 2 — Competente | 100 | Azul |
+| 3 — Avançado | 500 | Roxo |
+| 4 — Especialista | 2000 | Laranja |
+| 5 — Mestre | 5000 | Vermelho |
+| 6 — Grão-Mestre | 10000 | Dourado |
+| 7+ — Lenda | 25000+ | Rainbow |
 
-## 📚 **Conteúdo Inicial (Exemplos)**
+### Badges (exemplos)
 
-### Programação:
-- "The Pragmatic Programmer" (livro)
-- "Clean Code" (livro)
-- "System Design Interview" (curso)
-- "React vs Vue vs Angular" (artigo comparativo)
-- "Microservices Architecture Patterns" (paper)
-- "Algoritmos em Python" (vídeo 10h)
-
-### Marketing:
-- "Growth Hacker Marketing" (livro)
-- "This is Marketing" (livro)
-- "SEO 2025 Guide" (artigo)
-- "Facebook Ads para Iniciantes" (curso)
-- "Brand Building Blueprint" (template)
-
-### Vendas:
-- "Clóvis Bojikian — técnicas de vendas"
-- "SPIN Selling" (livro)
-- "O único" (livro)
-- "Funil de vendas completo" (curso)
-- "Psicologia da persuasão" (artigo)
-
-### IA:
-- "Prompt Engineering for Developers" (OpenAI)
-- "LangChain: Building LLM Applications" (curso)
-- "Attention Is All You Need" (paper original)
-- "GPT-4 Technical Report"
-- "Agentic Systems Design Patterns"
-
-### Segurança:
-- "Web Application Security" (curso)
-- "Penetration Testing with Kali Linux" (livro)
-- "OWASP Top 10 2025"
-- "Ethical Hacking Beginner Guide"
-- "Reverse Engineering for Beginners"
-
-### Geopolítica:
-- "The Grand Chessboard" (Zbigniew Brzezinski)
-- "The Clash of Civilizations?" (Huntington)
-- "Great Power Politics" (Mearsheimer)
-- "O mundo de amanhã" (report)
-- "Relações China-USA 2025" (análise)
+| Badge | Critério | XP |
+|-------|----------|----|
+| Primeiro Passo | Primeiro recurso concluído | 50 |
+| Maratonista | 10 horas de estudo total | 200 |
+| Polímata | Progresso em 10+ categorias | 500 |
+| Noite Adentro | Estudou entre 2h-5h da manhã | 100 |
+| Mentor | 50 comentários úteis | 250 |
+| Colecionador | 20 badges diferentes | 400 |
 
 ---
 
-## 🎯 **Como Usar**
+## 🛠️ Desenvolvimento
 
-### Para Estudar:
-1. Acessar dashboard
-2. Escolher categoria
-3. Selecionar recurso
-4. Marcar como "in progress"
-5. Estudar (tempo é registrado)
-6. Completar → ganha XP + possível badge
-7. Comentar no fórum se tiver dúvidas
+### Comandos úteis
 
-### Para Contribuir:
-1. Admin pode adicionar novos recursos
-2. Tags obrigatórias: tipo, dificuldade, duração
-3. Link + conteúdo embedado (opcional)
-4. Pré-requisitos definidos
-
-### Para Acompanhar:
-1. Dashboard mostra progresso geral
-2. Leaderboard da equipe
-3. Streak de estudo
-4. Badges conquistadas
-5. Categorias faltantes
-
----
-
-## 🔄 **Workflow de Estudo Diário**
-
-```
-1. Login no sistema
-2. Ver dashboard → saber o que estudar hoje
-3. Escolher recurso da categoria atual (ex: IA)
-4. Iniciar sessão de estudo (botão "Start")
-5. Estudar (tempo é contado automaticamente)
-6. Ao terminar, clicar "Complete"
-7. Sistema:
-   - Adiciona XP
-   - Verifica badges
-   - Atualiza progresso da categoria
-   - Sugere próximo recurso
-8. Opcional: comentar no fórum
-9. Repeat
-```
-
----
-
-## 🏆 **Sistema de Níveis e Badges**
-
-### Níveis automáticos:
-```javascript
-function calculateLevel(xp) {
-  if (xp < 100) return 1;
-  if (xp < 500) return 2;
-  if (xp < 2000) return 3;
-  if (xp < 5000) return 4;
-  if (xp < 10000) return 5;
-  if (xp < 20000) return 6;
-  if (xp < 50000) return 7;
-  if (xp < 100000) return 8;
-  if (xp < 250000) return 9;
-  return 10;
-}
-```
-
-### Badges automáticas (exemplos):
-- **First Completion** → ao completar primeiro recurso
-- **Speed Demon** → completa 5 recursos em 1 dia
-- **Night Owl** → estuda entre 2h-5h
-- **Streak Warrior** → 7 dias consecutivos
-- **Category Master** → completa todos recursos de uma categoria
-- **Polymath** → recursos em 10+ categorias
-- **Social Butterfly** → 50 comentários úteis
-- **Quiz Pro** → 100% em 5 quizzes
-
----
-
-## 🎨 **Design System**
-
-### Tema Dark Mode:
-- Background: #0a0a0a (quase preto)
-- Cards: #1a1a1a
-- Text: #e5e5e5
-- Primary: #7B4FE9 (roxo)
-- Accents por categoria (cores definidas acima)
-- Bordas finas (1px solid #333)
-- Responsivo (≥900px mobile-first)
-
----
-
-## 🚀 **Deploy e Configuração**
-
-### Instruções Rápidas:
-
-1. **Clone e instale:**
 ```bash
-cd claw-knowledge-hub
-npm install
+# Backend
+npm install          # Instalar dependências
+npm run dev          # Dev com hot reload (nodemon)
+npm start            # Produção
+npm run migrate      # Executar migrations do banco
+npm run import:kb    # Importar knowledge-base para DB
+npm run seed         # Popular dados iniciais
+
+# Frontend
+# Os arquivos estáticos são servidos diretamente pelo backend
 ```
 
-2. **Configure .env:**
-```bash
-cp .env.example .env
-# Editar NEONDB_URL com sua string de conexão NeonDB
+### Adicionar novo conteúdo
+
+1. Coloque o arquivo na pasta adequada em `knowledge-base/`
+   - Ex: `knowledge-base/ai-ml/minha-aula.md`
+2. Execute `npm run import:kb` para importar para o banco
+3. Ou crie manualmente via API POST `/api/resources`
+
+### Adicionar nova categoria
+
+```sql
+INSERT INTO categories (name, description, icon, color, order_index)
+VALUES ('Nova Categoria', 'Descrição longa', '🔮', '#7B4FE9', 99);
 ```
 
-3. **Rode migrações:**
+---
+
+## 🌐 Deployment
+
+### Railway
+
 ```bash
-npm run migrate
+# 1. Push para GitHub (main branch)
+git add .
+git commit -m "Deploy: latest"
+git push origin main
+
+# 2. No dashboard Railway.app:
+# - New Project → Connect GitHub repo
+# - Add Variable: NEONDB_URL=sua_string_neon
+# - Deploy automático hatch
+
+# 3. (Opcional) Custom domain
 ```
 
-4. **Inicie servidor:**
-```bash
-npm run dev
-# ou
-npm start
-```
+### Vercel (Serverless Functions)
 
-5. **Acesse:** http://localhost:3002
-
-6. **Deploy no Vercel:**
 ```bash
+# Nota: Vercel é otimizado para serverless, mas este projeto usa Express.
+# Pode-se usar Vercel com a configuração serverless functions.
+# Ver vercel.json para exemplo.
+
 vercel --prod
-# Adicionar NEONDB_URL no dashboard Vercel
 ```
 
----
-
-## 📈 **APIs Disponíveis**
-
-| Endpoint | Método | Descrição |
-|----------|--------|-----------|
-| `/api/health` | GET | Health check |
-| `/api/categories` | GET | Listar categorias |
-| `/api/resources` | GET/POST | CRUD recursos |
-| `/api/progress` | GET/POST | Progresso do usuário |
-| `/api/badges` | GET | Badges disponíveis |
-| `/api/discussions` | GET/POST | Fórum |
-| `/api/comments/:id` | GET/POST | Comentários |
-| `/api/calendar` | GET/POST | Eventos |
-| `/api/dashboard/stats` | GET | Métricas gerais |
-| `/api/search?q=xxx` | GET | Busca global |
-
----
-
-## 🧪 **Testes**
+### Docker em qualquer VPS
 
 ```bash
-# Testar conexão DB
-node backend/test-db.js
-
-# Testar API
-node backend/test-api.js
-
-# Rodar em dev
-npm run dev
-
-# Build Docker
-docker build -t claw-knowledge-hub .
-docker run -p 3002:3002 --env-file .env claw-knowledge-hub
+docker-compose up -d
+# Servidor rodando na porta 3002
 ```
 
 ---
 
-## 📝 **Próximos Passos Imediatos**
+## 🔒 Segurança
 
-1. ✅ Criar estrutura do projeto
-2. ✅ Criar schema completo do banco
-3. ✅ Implementar backend Express
-4. ❌ Criar frontend HTML/CSS/JS
-5. ❌ Adicionar conteúdo inicial (200+ recursos)
-6. ❌ Testar deploy local
-7. ❌ Deploy no Vercel/Railway
-8. ❌ Conectar à NeonDB real
-9. ❌ Testar gamificação (XP, badges)
-10. ❌ Documentar uso para a equipe
+- **Variáveis de ambiente**: Nunca comitar NEONDB_URL, JWT_SECRET
+- **HTTPS**: Em produção, use proxy reverso (nginx, Traefik) com TLS
+- **Rate limiting**: Configurado (15 min, 100 reqs)
+- **SQL Injection**: Protegido via parâmetros nomeados (?)
+- **CORS**: Configure `ALLOWED_ORIGINS` conforme necessário
+- **JWT**: Futuramente para autenticação real
+- **Auditoria**: Logs, access control plane
 
 ---
 
-## 🎁 **Recursos Iniciais (Pré-carregados)**
+## 📈 Roadmap
 
-Vou embutir **200+ recursos** spread por todas as 20 categorias, incluindo:
-
-- Artigos + papers famosos
-- Livros clássicos + best-sellers
-- Cursos online gratuitos
-- Vídeos no YouTube (links)
-- Ferramentas úteis
-- Podcasts recomendados
-- Tutoriais práticos
-
----
-
-## 🔮 **Visão de Futuro**
-
-### Fase 2:
-- IA coach personalizado (suggest next resource)
-- Study groups (pequenos grupos colaborativos)
-- Mentoria entre membros
-- Certificados digitais
-- Integração com calendar (Google, Outlook)
-- Mobile app (React Native)
-
-### Fase 3:
-- Machine Learning para recomendação
-- Análise de learnings patterns
-- Adaptive difficulty
-- Cross-category connections
-- Research paper summarizer IA
-- Auto-generation de quizzes
-
-### Fase 4:
-- Internacionalização (inglês, espanhol, chinês)
-- Gamificação avançada (clans, competitions)
-- Certification tracks (ex: "Full Stack Developer" track)
-- Integration with LinkedIn (badges → perfil)
-- API pública para outros projetos
+- [ ] Autenticação JWT completa (login/cadastro)
+- [ ] Sistema de recomendações (collaborative filtering)
+- [ ] Editor de markdown integrado (criar recursos no frontend)
+- [ ] Gamificação avançada (streaks, leagues)
+- [ ] Notificações por email (novas discussões, badges)
+- [ ] Mobile app (React Native)
+- [ ] Integração com Telegram/Discord bots
+- [ ] Export de progresso (PDF, CSV)
+- [ ] API pública (para integrações externas)
+- [ ] Plugin para VS Code
 
 ---
 
-**Objetivo final:** Tornar a equipe **a mais bem-informada e versátil do planeta**, capazes de discutir qualquer tema com profundidade.
+## 📊 Stack Tecnológica
+
+- **Backend**: Node.js 18+, Express
+- **Database**: PostgreSQL 15 (NeonDB serverless)
+- **Frontend**: Vanilla JS + CSS (sem build)
+- **Estilos**: CSS Variables, Flexbox, Grid
+- **Deploy**: Docker + Docker Compose
+- **Extra**: Font Awesome icons (via Google Fonts), Inter font
 
 ---
 
-**Status:** Em desenvolvimento  
-**Commit em breve:** Initial commit with complete backend + schema  
-**Owner:** Clawdiao
+## 📚 Recursos Sugeridos
+
+### Para começar em programação
+- [freeCodeCamp](https://www.freecodecamp.org/) — Curso gratuito completo
+- [CS50 Harvard](https://cs50.harvard.edu/) — Introdução à Ciência da Computação
+
+### Para marketing & vendas
+- [HubSpot Academy](https://academy.hubspot.com/) — Certificações gratuitas
+- [Marketing Evan Williams](https://evanwilliams.com/) — Blog do fundador do Medium
+
+### Para IA & Neural
+- [Fast.ai](https://www.fast.ai/) — Deep learning prático
+- [Deep Learning Book](https://www.deeplearningbook.org/) — Teoria formal
+
+### Para cybersecurity
+- [TryHackMe](https://tryhackme.com/) — Labs hands-on
+- [PortSwigger Web Security Academy](https://portswigger.net/web-security) — Gratuito e excelente
+
+### Para geopolítica
+- **Foreign Affairs** — Artigos de especialistas
+- **The Economist** — Análise global
+- **CSIS** — Center for Strategic and International Studies
+
+---
+
+## 🤝 Contribuindo
+
+1. **Fork** este repositório
+2. **Branch** feature (`git checkout -b feature/incrivel`)
+3. **Commit** mudanças (`git commit -m 'Add: nova feature'`)
+4. **Push** para branch (`git push origin feature/incrivel`)
+5. **Open Pull Request** com descrição clara
+
+**Padrões:**
+- Sempre usar `ESLint` (se configurado)
+- Seguir estilo de código existente
+- Documentar mudanças no README se necessário
+- Testar antes de enviar PR
+
+---
+
+## 📄 License
+
+MIT © 2025 Claw Knowledge Nexus
+
+- Uso comercial permitido
+- Modificação permitida
+- Atribuição required
+
+---
+
+## 🧠 Inspiração
+
+Este projeto foi inspirado pela necessidade de um **espaço aberto e estruturado** para aprendizado interdisciplinar. Em um mundo em constante mudança, a capacidade de aprender rapidamente sobre qualquer tema é superpoder.
+
+---
+
+## 📞 Contato & Suporte
+
+- **Issues**: Use o GitHub Issues para bugs e features
+- **Discussions**: Use GitHub Discussions para perguntas
+- **Email**: contato@claw.com.br (futuro)
+
+---
+
+**“Aquele que não para de aprender, nunca envelhece.”** — Frank Lloyd Wright
+
+**“O conhecimento é poder.”** — Francis Bacon
+
+**“Aprender tudo é impossible, mas tentar é obrigatório.”** — Clawdiao 🦁

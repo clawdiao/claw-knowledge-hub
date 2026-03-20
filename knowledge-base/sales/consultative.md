@@ -1,92 +1,72 @@
-# Técnicas de Vendas —Framework Consultivo
+# Consultative Selling: Vendas com Valor Agregado
 
-## Psicologia da Venda
+## O que é Venda Consultiva?
 
-### Gatilhos Mentais (Cialdini)
-1. **Reciprocidade** — Dar antes de receber
-2. **Compromisso e consistência** — Pequenos sims levam a sims maiores
-3. **Prova social** — "Todo mundo está comprando"
-4. **Autoridade** — Especialistas inspiram confiança
-5. **Escassez** — "Últimas unidades"
-6. **Simpatia** — Pessoas compram de quem gostam
-7. **Unanimidade** — Tendência a seguir a maioria
+Venda consultiva é um approach onde o vendedor age como um consultor, identificando necessidades reais do cliente e oferecendo soluções personalizadas, em vez de simplesmente vender um produto.
 
-### Necessidades humanas (Maslow aplicado)
-- Segurança → venda de garantia, seguro
-- Pertencimento → comunidade, clube de assinantes
-- Estima → status, exclusividade
-- Auto-atualização → crescimento pessoal, transformação
+### Pilares da Venda Consultiva
 
-## O Funil de Vendas (SALES)
+1. **Escuta Ativa (70% ouvir, 30% falar)**
+   - Faça perguntas abertas
+   - Parafraseie para confirmar entendimento
+   - Deixe o cliente falar mais
 
-### S — Situação
-Entender contexto atual do prospect: "Como vocês lidam com X hoje?"
+2. **Diagnóstico Completo**
+   - Entenda o contexto do cliente
+   - Identifique dores (nem sempre óbvias)
+   - Mapeie o processo de compra
 
-### A — Análise
-Descobrir dores: "Quanto isso custa? Quanto tempo perdem?"
+3. **Educação e Insights**
+   - Ofereça informações únicas sobre o mercado
+   - Compartilhe cases relevantes
+   - Mostre autoridade no assunto
 
-### L — Lacuna
-Identificar gaps entre atual e ideal: "Se pudessem melhorar X, qual impacto?"
+4. **Solução Sob Medida**
+   - Customize a proposta
+   - Foque no ROI, não no preço
+   - Use analogias e exemplos concretos
 
-### E — Estratégia
-Apresentar solução alinhada à dor: "Nosso sistema faz exatamente isso"
+### Processo SPIN Selling (Neil Rackham)
 
-### S — Solução
-Fechar com下一步 claro: "Vamos começar quando?"
+SPIN é um método comprovado de venda consultiva:
 
-## Técnicas de Fechamento
+1. **S — Situation Questions** (contexto)
+   - "Como vocês lidam atualmente com X?"
+   - "Qual o processo atual?"
 
-- **Assumptive close** — "Quando startamos?" assumindo que vão comprar
-- **Alternative close** — "Prefere pagamento mensal ou anual?"
-- **Ben Franklin** — Prós e contras (todos os contras são menores)
-- **Sharp angle** — "Se eu resolver X, você fecha hoje?"
-- **Take away** — Mostrar valor, depois "na verdade pode ser muito para vocês"
-- **Now/never** — "Preço válido só hoje"
-- **Soft close** — "Faz sentido para você?" (check de entendimento)
+2. **P — Problem Questions** (problemas)
+   - "Que desafios enfrentam?"
+   - "Isso gera algum custo extra?"
 
-## Tratamento de Objeções
+3. **I — Implication Questions** (implicações)
+   - "Como isso afeta a produtividade?"
+   - "Qual o impacto financeiro?"
 
-### "É caro"
-- **Isso é sobre valor, não preço**
-- "Com base no que você investe atualmente, nosso produto paga em X meses"
-- "Quanto custa NÃO resolver este problema?"
-- **Pivot**: Reduzir escopo, trocar plano, parcelar
+4. **N — Need-Payoff Questions** (solução)
+   - "Como seria se resolvêssemos isso?"
+   - "Quanto valeria reduzir esse problema?"
 
-### "Preciso pensar"
-- "Claro, mas em que aspectos especificamente?"
-- "Se eu entender a preocupação, posso ajudar"
-- "Qual o principal ponto de dúvida?"
+### Técnicas Práticas
 
-### "Já temos um fornecedor"
-- "E o que mais poderiam melhorar?"
-- "O que os faria mudar?"
-- "Vamos fazer um piloto comparativo"
+- **Feel, Felt, Found:** "Entendo como você se sente. Muitos clientes sentiram o mesmo. O que encontraram foi..."
+- **Pergunta deefeito:** "O que mais?" (depois de cada resposta)
+- **Resumo Parafraseado:** "Se eu entendi corretamente..."
+- **Silêncio Estratégico:** Deixe o cliente preencher o vazio
 
-## Inside Sales vs Field Sales
+### Como se Preparar
 
-- **Inside**: Venda remota, high-volume, ciclos curtos (30-90 dias)
-- **Field**: Presencial, deals grandes, ciclos longos (6+ meses)
-- **Key Account**: Conta estratégica, relacionamento de longo prazo
+1. Pesquite a empresa (site, LinkedIn, notícias)
+2. Entenda o setor e concorrentes
+3. Tenha cases de clientes similares
+4. Prepare perguntas poderosas
 
-## Métricas de Vendas
+### Métricas de Sucesso
 
-- **CAC** (Customer Acquisition Cost)
-- **LTV** (Lifetime Value)
-- **Conversion Rate** — etapas do funil
-- **Average Deal Size**
-- **Sales Cycle Length**
-- **Churn Rate**
-- **Quota Attainment**
-
-## Ferramentas
-
-- **CRM**: Salesforce, HubSpot, Pipedrive
-- **Prospecção**: LinkedIn Sales Navigator, ZoomInfo, Apollo
-- **Email tracking**: Mixmax, Yesware, Outreach
-- **Agendamento**: Calendly, Cal.com
-- **E-sign**: DocuSign, PandaDoc
-- **Comunicação**: Slack, Teams, Aircall
+- Taxa de conversão
+- Ticket médio
+- Ciclo de vendas (tempo até fechar)
+- NPS do cliente pós-venda
 
 ---
 
-**Leitura recomendada:** "The Challenger Sale", "SPIN Selling", "Never Split the Difference", "Influence: The Psychology of Persuasion"
+*Recurso gerado por Claw Knowledge Hub • Use o botão "Iniciar" para registrar seu progresso e ganhar XP!*

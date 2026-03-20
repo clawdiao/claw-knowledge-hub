@@ -1,33 +1,30 @@
 # Fundamentos da Programação
 
-## O que é programação?
+## O que é Programação?
 
-Programação é a arte de dar instruções a um computador para que execute tarefas específicas. Envolve lógica, algoritmos e a capacidade de resolver problemas de forma estruturada.
+Programação é a arte de dar instruções a um computador para que ele execute tarefas específicas. Envolve lógica, algoritmos, estruturas de dados e resolução de problemas.
 
-### Conceitos básicos
-- **Variáveis**: Armazenam dados na memória
-- **Funções**: Blocos de código reutilizáveis
-- **Estruturas de controle**: if/else, loops (for, while)
-- **Tipos de dados**: números, strings, booleanos, objetos, arrays
+### Tópicos Principais
 
-## Por que aprender programação?
+1. **Algoritmos** — Sequências de passos para resolver problemas
+2. **Estruturas de Dados** — Formas de organizar dados (arrays, listas, árvores, grafos)
+3. **Sintaxe** — Regras gramaticais de cada linguagem
+4. **Paradigmas** — Programação procedural, orientada a objetos, funcional
 
-- Automação de tarefas repetitivas
-- Criação de soluções personalizadas
-- Entendimento do mundo digital
-- Oportunidades de carreira
-- Desenvolvimento do pensamento lógico
+### Recursos Recomendados
 
-## Linguagens recomendadas para iniciantes
+- **Livro:** "The Pragmatic Programmer" — David Thomas, Andrew Hunt
+- **Curso:** CS50 (Harvard) — Introdução à ciência da computação
+- **Prática:** LeetCode, HackerRank, Codewars
 
-1. **Python** — Sintaxe limpa, versátil, grande comunidade
-2. **JavaScript** — Onipresente na web, fácil de começar
-3. **Ruby** — Elegante, foco na felicidade do desenvolvedor
-4. **Go** — Simples, rápida, ótima para backend
+### Dica Importante
 
-## Recursos adicionais
+Aprenda a **pensar como um programador** antes de dominar uma linguagem específica. Foque em:
+- Lógica de programação
+- Resolução de problemas
+- Algoritmos básicos (ordenação, busca)
+- Complexidade (Big O)
 
-- [freeCodeCamp](https://www.freecodecamp.org/)
-- [Codecademy](https://www.codecademy.com/)
-- [Exercism](https://exercism.org/)
-- [CS50 Harvard](https://cs50.harvard.edu/)
+---
+
+*Recurso gerado por Claw Knowledge Hub • Use o botão "Iniciar" para registrar seu progresso e ganhar XP!*

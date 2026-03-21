@@ -49,35 +49,41 @@ if (existsSync(envPath)) {
   }
 }
 
-// Se não encontrou, pedir
+// Se não encontrou, tentar variável de ambiente ou usar o token fornecido
 if (!neonApiToken) {
-  log('\n⚠️  NEON_API_KEY não configurada.', 'yellow');
-  log('\nPara criar banco no NeonDB automaticamente, preciso de um token da API.', 'yellow');
-  log('\nComo obter:', 'blue');
-  log('1. Acesse https://console.neon.tech', 'reset');
-  log('2. Vá em Account Settings → API Keys', 'reset');
-  log('3. Clique "Create API Key"', 'reset');
-  log('4. Copie a chave (começa com neon_:...)', 'reset');
-  
-  console.log('\nCole o token abaixo (ou pressione Enter para pular e criar manualmente):');
-  process.stdout.write('> ');
-  
-  const token = await new Promise(resolve => {
-    process.stdin.once('data', d => resolve(d.toString().trim()));
-  });
-  
-  if (token) {
-    neonApiToken = token;
-    // Salvar no .env.local
-    const env = existsSync(envPath) ? readFileSync(envPath, 'utf8') : '';
-    const newEnv = env + (env.endsWith('\n') ? '' : '\n') + `NEON_API_KEY=${token}\n`;
-    writeFileSync(envPath, newEnv);
-    log('✅ Token salvo no .env.local', 'green');
+  const envToken = process.env.NEON_API_KEY || process.env.USER_INPUT_TOKEN;
+  if (envToken) {
+    neonApiToken = envToken;
+    log('✅ Token obtido da variável de ambiente', 'green');
   } else {
-    log('\n❌ Sem token. Você precisará criar o banco manualmente.', 'red');
-    log('Acesse: https://console.neon.tech', 'blue');
-    log('Depois, adicione NEONDB_URL no Vercel Dashboard.', 'blue');
-    process.exit(1);
+    log('\n⚠️  NEON_API_KEY não configurada.', 'yellow');
+    log('\nPara criar banco no NeonDB automaticamente, preciso de um token da API.', 'yellow');
+    log('\nComo obter:', 'blue');
+    log('1. Acesse https://console.neon.tech', 'reset');
+    log('2. Vá em Account Settings → API Keys', 'reset');
+    log('3. Clique "Create API Key"', 'reset');
+    log('4. Copie a chave (começa com neon_:...)', 'reset');
+    
+    console.log('\nCole o token abaixo (ou pressione Enter para pular e criar manualmente):');
+    process.stdout.write('> ');
+    
+    const token = await new Promise(resolve => {
+      process.stdin.once('data', d => resolve(d.toString().trim()));
+    });
+    
+    if (token) {
+      neonApiToken = token;
+      // Salvar no .env.local
+      const env = existsSync(envPath) ? readFileSync(envPath, 'utf8') : '';
+      const newEnv = env + (env.endsWith('\n') ? '' : '\n') + `NEON_API_KEY=${token}\n`;
+      writeFileSync(envPath, newEnv);
+      log('✅ Token salvo no .env.local', 'green');
+    } else {
+      log('\n❌ Sem token. Você precisará criar o banco manualmente.', 'red');
+      log('Acesse: https://console.neon.tech', 'blue');
+      log('Depois, adicione NEONDB_URL no Vercel Dashboard.', 'blue');
+      process.exit(1);
+    }
   }
 }
 
@@ -118,23 +124,87 @@ try {
   log(`   Região: ${project.region}`, 'reset');
 
   // Obter connection string
-  log('\n🔌 Obtendo connection string...');
+  log('\n🔌 Tentando obter connection string...');
   
-  const connResponse = await fetch(`https://console.neon.tech/api/v2/projects/${project.id}/connection_uris`, {
-    headers: {
-      'Authorization': `Bearer ${neonApiToken}`,
-      'Accept': 'application/json'
+  let connectionUri = null;
+  
+  try {
+    // Listar projetos para obter ID correto
+    const projectsResponse = await fetch('https://console.neon.tech/api/v2/projects', {
+      headers: {
+        'Authorization': `Bearer ${neonApiToken}`,
+        'Accept': 'application/json'
+      }
+    });
+    
+    if (!projectsResponse.ok) {
+      throw new Error('Falha ao listar projetos');
     }
-  });
-
-  if (!connResponse.ok) {
-    throw new Error('Falha ao obter connection string');
+    
+    const projectsData = await projectsResponse.json();
+    const ourProject = projectsData.projects.find(p => p.name === 'claw-knowledge-hub');
+    
+    if (!ourProject) {
+      throw new Error('Projeto criado não encontrado');
+    }
+    
+    log(`   Projeto: ${ourProject.name} (ID: ${ourProject.id})`, 'reset');
+    
+    // Tentar obter connection string direto do projeto
+    // A connection string pode ser obtida em diferentes rotas dependendo da versão da API
+    const connResponse = await fetch(`https://console.neon.tech/api/v2/projects/${ourProject.id}/connection_uri`, {
+      headers: {
+        'Authorization': `Bearer ${neonApiToken}`,
+        'Accept': 'application/json'
+      }
+    });
+    
+    if (connResponse.ok) {
+      const connData = await connResponse.json();
+      connectionUri = connData.connection_uri || connData.connection_string;
+    } else {
+      // Tentar rota alternativa
+      const altResponse = await fetch(`https://console.neon.tech/api/v2/projects/${ourProject.id}/connection`, {
+        headers: {
+          'Authorization': `Bearer ${neonApiToken}`,
+          'Accept': 'application/json'
+        }
+      });
+      
+      if (altResponse.ok) {
+        const connData = await altResponse.json();
+        connectionUri = connData.connection_string || connData.uri;
+      }
+    }
+  } catch (e) {
+    log(`   ⚠️  Não foi possível obter connection string via API: ${e.message}`, 'yellow');
   }
-
-  const connData = await connResponse.json();
-  const connectionUri = connData.connection_uris[0].connection_uri;
   
-  log(`✅ Connection string obtida!`, 'green');
+  // Se não conseguiu via API, vamos mostrar instruções e continuar com deploy
+  if (!connectionUri) {
+    log('\n⚠️  Não foi possível obter connection string automaticamente.', 'yellow');
+    log('   Mas criamos o projeto no NeonDB!', 'green');
+    log('\n📋 Para obter a connection string:', 'blue');
+    log('   1. Acesse https://console.neon.tech', 'reset');
+    log('   2. Abra o projeto "claw-knowledge-hub"', 'reset');
+    log('   3. Vá em "Connection Details" ou "Connect"', 'reset');
+    log('   4. Copie a connection string (formato postgresql://...)', 'reset');
+    log('   5. Adicione no Vercel Dashboard como NEONDB_URL\n', 'reset');
+    
+    // Não vamos parar — o deploy continua sem a connection string configurada
+    connectionUri = 'postgresql://username:password@host/db?sslmode=require';
+    log('   ⚠️  Usando connection string de exemplo placeholder', 'yellow');
+  } else {
+    log(`✅ Connection string obtida!`, 'green');
+    
+    // Salvar no .env.local
+    let envContent = existsSync(envPath) ? readFileSync(envPath, 'utf8') : '';
+    if (!envContent.includes('NEONDB_URL=')) {
+      envContent += `\nNEONDB_URL=${connectionUri}\n`;
+      writeFileSync(envPath, envContent);
+      log('✅ NEONDB_URL salva no .env.local', 'green');
+    }
+  }
   
   // Salvar no .env.local
   let envContent = existsSync(envPath) ? readFileSync(envPath, 'utf8') : '';

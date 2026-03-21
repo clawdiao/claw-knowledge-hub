@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário: Formulário Template 7</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 1rem; background: #f5f5f5; }
+    .form-card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    h1 { color: #333; margin-bottom: 1rem; }
+    label { display: block; margin-top: 1rem; font-weight: 500; }
+    input, select, textarea { width: 100%; padding: 0.5rem; margin-top: 0.5rem; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; }
+    button { background: #2563eb; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 6px; cursor: pointer; margin-top: 1.5rem; font-size: 1rem; }
+    button:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <div class="form-card">
+    <h1>📝 Formulário: Formulário Template 7</h1>
+    <form>
+      <label>Nome completo</label>
+      <input type="text" placeholder="Digite seu nome" required>
+
+      <label>Email</label>
+      <input type="email" placeholder="seu@email.com" required>
+
+      <label>Telefone</label>
+      <input type="tel" placeholder="(00) 00000-0000">
+
+      <label>Assunto</label>
+      <select>
+        <option>Geral</option>
+        <option>Suporte</option>
+        <option>Vendas</option>
+        <option>Parcerias</option>
+      </select>
+
+      <label>Mensagem</label>
+      <textarea rows="5" placeholder="Escreva sua mensagem..."></textarea>
+
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+</body>
+</html>

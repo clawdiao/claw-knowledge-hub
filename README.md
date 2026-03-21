@@ -15,6 +15,54 @@ O **Claw Knowledge Nexus** é uma plataforma completa de estudo colaborativo, pr
 ### Características
 
 - ✅ **20 categorias de estudo** pré-configuradas
+- ✅ **Biblioteca de recursos** com 50+ artigos/guías em Markdown
+- ✅ **Sistema de auto-aprendizagem** com indexação e busca
+- ✅ **90 templates de páginas** (30 formulários, 30 landing pages, 30 hero sections)
+
+---
+
+## 🧪 Páginas de Teste (Templates)
+
+Para acelerar o desenvolvimento e fornecer exemplos práticos, o projeto inclui **90 templates HTML** prontos para uso:
+
+### 📝 Formulários (30 templates)
+- Formulários de contato genéricos
+- Formulários de inscrição
+- Formulários de feedback
+- Formulários de login/registro
+- Templates diversos para diferentes finalidades
+
+**Localização:** `frontend/test-pages/forms/`
+
+### 🚀 Landing Pages (30 templates)
+- Páginas de captura de leads
+- Páginas de produto
+- Páginas de webinar
+- Páginas de lançamento
+- Templates com design responsivo e moderno
+
+**Localização:** `frontend/test-pages/landing-pages/`
+
+### 🎯 Hero Sections (30 templates)
+- Seções hero para páginas principais
+- Diferentes estilos de call-to-action
+- Gradientes variados
+- Animações e interações
+- Templates mobile-first
+
+**Localização:** `frontend/test-pages/heroes/`
+
+### Como usar
+1. Navegue até a pasta desejada
+2. Copie o template .html para seu projeto
+3. Edite conteúdo, cores e estilos conforme necessidade
+4. Integre com backend se necessário
+
+---
+
+## 🎯 Características Principais
+
+- ✅ **20 categorias de estudo** pré-configuradas
 - ✅ **Sistema de progresso** por recurso
 - ✅ **Badges e gamificação** (XP, níveis, conquistas)
 - ✅ **Fórum integrado** para discussões

@@ -34,7 +34,7 @@ const limiter = rateLimit({
 app.use('/api/', limiter);
 
 // Servir frontend estático
-app.use(express.static(path.join(__dirname, '../public')));
+app.use(express.static(path.join(__dirname, '../frontend')));
 
 // ============================================
 // BANCO DE DADOS

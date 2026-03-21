@@ -8,6 +8,7 @@
     "start": "node backend/src/server.js",
     "dev": "nodemon backend/src/server.js",
     "migrate": "node backend/migrations/run.js",
+    "migrate:vercel": "node backend/src/migrate-server.js",
     "import:kb": "node backend/tools/import-knowledge.js"
   },
   "dependencies": {

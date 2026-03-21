@@ -2,14 +2,14 @@
 
 ## 🎯 Visão Geral
 
-Biblioteca unificada com **111 páginas de teste** em 3 categorias:
+Biblioteca unificada com **112 páginas de teste** em 3 categorias:
 
 | Categoria | Count | Localização |
 |-----------|-------|-------------|
 | Formulários | 30 | `test-pages/forms/` |
-| Landing Pages | 51 | `test-pages/landing-pages/` |
+| Landing Pages | 52 | `test-pages/landing-pages/` |
 | Hero Sections | 30 | `test-pages/heroes/` |
-| **Total** | **111** | — |
+| **Total** | **112** | — |
 
 ---
 
@@ -42,6 +42,20 @@ Diversos estilos e layouts, incluindo:
 - Captura de leads
 - Webinar
 - Lançamento
+
+### 🌟 Premium — Ivan Oliveira Investimentos
+`ivan-oliveira-investimentos.html`
+
+Landing page de alto nível com:
+- Design premium (tema escuro dourado)
+- Hero com estatísticas impactantes
+- Biografia profissional
+- 6 serviços detalhados com cards animados
+- Depoimento de cliente
+- Formulário de captação multi-campos
+- Animações de scroll e hover effects
+- Totalmente responsivo
+- 27KB de código otimizado
 
 ---
 

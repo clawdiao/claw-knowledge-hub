@@ -1,0 +1,327 @@
+{
+  "generated": "2026-03-21T00:03:58.258Z",
+  "totalResources": 39,
+  "totalWords": 24374,
+  "categories": {
+    "ai-ml": {
+      "count": 4,
+      "words": 2496
+    },
+    "arte": {
+      "count": 1,
+      "words": 548
+    },
+    "ciencia": {
+      "count": 2,
+      "words": 1085
+    },
+    "culinaria": {
+      "count": 1,
+      "words": 589
+    },
+    "direito": {
+      "count": 2,
+      "words": 1438
+    },
+    "economia": {
+      "count": 1,
+      "words": 545
+    },
+    "geopolicy": {
+      "count": 2,
+      "words": 620
+    },
+    "hacking": {
+      "count": 1,
+      "words": 436
+    },
+    "historia": {
+      "count": 1,
+      "words": 511
+    },
+    "linguagens": {
+      "count": 1,
+      "words": 565
+    },
+    "marketing": {
+      "count": 6,
+      "words": 4940
+    },
+    "musica": {
+      "count": 1,
+      "words": 475
+    },
+    "neural-tech": {
+      "count": 2,
+      "words": 1224
+    },
+    "philosophy": {
+      "count": 1,
+      "words": 327
+    },
+    "programming": {
+      "count": 5,
+      "words": 3696
+    },
+    "psicologia": {
+      "count": 1,
+      "words": 517
+    },
+    "sales": {
+      "count": 1,
+      "words": 330
+    },
+    "saude": {
+      "count": 1,
+      "words": 466
+    },
+    "security": {
+      "count": 2,
+      "words": 1304
+    },
+    "tecnologias": {
+      "count": 2,
+      "words": 1483
+    },
+    "vendas": {
+      "count": 1,
+      "words": 779
+    }
+  },
+  "resources": [
+    {
+      "category": "ai-ml",
+      "title": "Inteligência Artificial: Conceitos Fundamentais",
+      "words": 525,
+      "path": "knowledge-base\\ai-ml\\fundamentos.md"
+    },
+    {
+      "category": "ai-ml",
+      "title": "Generative AI & Prompt Engineering (2025)",
+      "words": 605,
+      "path": "knowledge-base\\ai-ml\\generative-ai.md"
+    },
+    {
+      "category": "ai-ml",
+      "title": "Desenvolvimento de Agentes com LangChain",
+      "words": 809,
+      "path": "knowledge-base\\ai-ml\\langchain-framework.md"
+    },
+    {
+      "category": "ai-ml",
+      "title": "Prompt Engineering for Developers: Guia Prático",
+      "words": 557,
+      "path": "knowledge-base\\ai-ml\\prompt-engineering.md"
+    },
+    {
+      "category": "arte",
+      "title": "Design Thinking & UI/UX Principles",
+      "words": 548,
+      "path": "knowledge-base\\arte\\design-thinking-ui-ux.md"
+    },
+    {
+      "category": "ciencia",
+      "title": "Neurociência para Não Cientistas — Fundamentos",
+      "words": 464,
+      "path": "knowledge-base\\ciencia\\neurociencia.md"
+    },
+    {
+      "category": "ciencia",
+      "title": "Thermodynamics and Heat Transfer for Engineers",
+      "words": 621,
+      "path": "knowledge-base\\ciencia\\termodinamica.md"
+    },
+    {
+      "category": "culinaria",
+      "title": "Culinária: Técnicas Fundamentais",
+      "words": 589,
+      "path": "knowledge-base\\culinaria\\tecnicas-basicas.md"
+    },
+    {
+      "category": "direito",
+      "title": "Direito do Trabalho: Fundamentos para Empresários e Trabalhadores",
+      "words": 958,
+      "path": "knowledge-base\\direito\\direito-trabalho.md"
+    },
+    {
+      "category": "direito",
+      "title": "Direito Digital e LGPD — Guia Prático",
+      "words": 480,
+      "path": "knowledge-base\\direito\\lgpd.md"
+    },
+    {
+      "category": "economia",
+      "title": "Economia: Conceitos Fundamentais",
+      "words": 545,
+      "path": "knowledge-base\\economia\\fundamentos.md"
+    },
+    {
+      "category": "geopolicy",
+      "title": "Geopolítica Contemporânea",
+      "words": 295,
+      "path": "knowledge-base\\geopolicy\\contemporary.md"
+    },
+    {
+      "category": "geopolicy",
+      "title": "The Grand Chessboard — Zbigniew Brzezinski",
+      "words": 325,
+      "path": "knowledge-base\\geopolicy\\grand-chessboard.md"
+    },
+    {
+      "category": "hacking",
+      "title": "Penetration Testing with Kali Linux — Introdução",
+      "words": 436,
+      "path": "knowledge-base\\hacking\\pentest.md"
+    },
+    {
+      "category": "historia",
+      "title": "História: Eventos que Moldaram o Mundo",
+      "words": 511,
+      "path": "knowledge-base\\historia\\eventos-mundiais.md"
+    },
+    {
+      "category": "linguagens",
+      "title": "Aprender Inglês Rápido: Método Comunicativo",
+      "words": 565,
+      "path": "knowledge-base\\linguagens\\ingles-rapido.md"
+    },
+    {
+      "category": "marketing",
+      "title": "Copywriting Persuasivo: Fórmulas e Técnicas",
+      "words": 1025,
+      "path": "knowledge-base\\marketing\\copywriting-persuasivo.md"
+    },
+    {
+      "category": "marketing",
+      "title": "Email Marketing que Converte: Métodos Comprovados",
+      "words": 874,
+      "path": "knowledge-base\\marketing\\email-marketing.md"
+    },
+    {
+      "category": "marketing",
+      "title": "Facebook Ads 2025: Guia Completo",
+      "words": 980,
+      "path": "knowledge-base\\marketing\\facebook-ads-2025.md"
+    },
+    {
+      "category": "marketing",
+      "title": "Google Ads 2025: Domine o Search e Display",
+      "words": 969,
+      "path": "knowledge-base\\marketing\\google-ads-2025.md"
+    },
+    {
+      "category": "marketing",
+      "title": "Growth Hacking: Técnicas de Crescimento Acelerado",
+      "words": 311,
+      "path": "knowledge-base\\marketing\\growth-hacking.md"
+    },
+    {
+      "category": "marketing",
+      "title": "SEO 2025: Estratégias Completicas",
+      "words": 781,
+      "path": "knowledge-base\\marketing\\seo-2025.md"
+    },
+    {
+      "category": "musica",
+      "title": "Teoria Musical: Fundamentos",
+      "words": 475,
+      "path": "knowledge-base\\musica\\teoria-musical.md"
+    },
+    {
+      "category": "neural-tech",
+      "title": "Introdução às Redes Neurais",
+      "words": 206,
+      "path": "knowledge-base\\neural-tech\\basics.md"
+    },
+    {
+      "category": "neural-tech",
+      "title": "Redes Neurais: Arquiteturas e Aplicações Avançadas",
+      "words": 1018,
+      "path": "knowledge-base\\neural-tech\\deep-learning.md"
+    },
+    {
+      "category": "philosophy",
+      "title": "Estoicismo: Filosofia para a Vida Moderna",
+      "words": 327,
+      "path": "knowledge-base\\philosophy\\stoicism.md"
+    },
+    {
+      "category": "programming",
+      "title": "Algoritmos e Estruturas de Dados: Guia Prático",
+      "words": 1063,
+      "path": "knowledge-base\\programming\\algoritmos-estruturas-dados.md"
+    },
+    {
+      "category": "programming",
+      "title": "Como Aprender Programação: Roadmap Completo",
+      "words": 631,
+      "path": "knowledge-base\\programming\\aprender-programacao.md"
+    },
+    {
+      "category": "programming",
+      "title": "Fundamentos da Programação",
+      "words": 159,
+      "path": "knowledge-base\\programming\\fundamentos.md"
+    },
+    {
+      "category": "programming",
+      "title": "Linux Fundamentals: Do Zero ao Administrador",
+      "words": 993,
+      "path": "knowledge-base\\programming\\linux-fundamentals.md"
+    },
+    {
+      "category": "programming",
+      "title": "Power BI: Análise de Dados e Dashboards",
+      "words": 850,
+      "path": "knowledge-base\\programming\\power-bi.md"
+    },
+    {
+      "category": "psicologia",
+      "title": "Psicologia: Conceitos Fundamentais para Marketing e Vendas",
+      "words": 517,
+      "path": "knowledge-base\\psicologia\\neuromarketing.md"
+    },
+    {
+      "category": "sales",
+      "title": "Consultative Selling: Vendas com Valor Agregado",
+      "words": 330,
+      "path": "knowledge-base\\sales\\consultative.md"
+    },
+    {
+      "category": "saude",
+      "title": "Saúde Fitness: Ciência do Exercício e Nutrição",
+      "words": 466,
+      "path": "knowledge-base\\saude\\fitness-nutricao.md"
+    },
+    {
+      "category": "security",
+      "title": "Fundamentos de Segurança Cibernética",
+      "words": 625,
+      "path": "knowledge-base\\security\\advanced.md"
+    },
+    {
+      "category": "security",
+      "title": "Web Application Security Fundamentals — OWASP Top 10",
+      "words": 679,
+      "path": "knowledge-base\\security\\fundamentals.md"
+    },
+    {
+      "category": "tecnologias",
+      "title": "Cloud Computing (AWS, Azure, GCP): Guia 2025",
+      "words": 984,
+      "path": "knowledge-base\\tecnologias\\cloud-computing.md"
+    },
+    {
+      "category": "tecnologias",
+      "title": "Tendências Tecnológicas 2025-2030",
+      "words": 499,
+      "path": "knowledge-base\\tecnologias\\future-tech.md"
+    },
+    {
+      "category": "vendas",
+      "title": "Negociação Avançada: Táticas e Estratégias",
+      "words": 779,
+      "path": "knowledge-base\\vendas\\negociacao-avancada.md"
+    }
+  ]
+}
